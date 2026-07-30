@@ -1,5 +1,38 @@
 local M = {}
 
+local git_branch_cache = ""
+
+local function compute_git_branch()
+  local root = vim.fs.root(0, ".git")
+  if not root then
+    return ""
+  end
+
+  local f = io.open(root .. "/.git/HEAD", "r")
+  if not f then
+    return ""
+  end
+
+  local content = f:read("*l")
+  f:close()
+  if not content then
+    return ""
+  end
+
+  return content:match("ref: refs/heads/(.+)") or content:sub(1, 7)
+end
+
+function M.refresh_git_branch()
+  git_branch_cache = compute_git_branch()
+end
+
+function M.git_branch()
+  if git_branch_cache == "" then
+    return ""
+  end
+  return " " .. git_branch_cache
+end
+
 function M.workspace_diagnostics()
   local diagnostics = vim.diagnostic.get(nil, { severity = vim.diagnostic.severity.ERROR })
 

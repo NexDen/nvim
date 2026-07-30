@@ -1,4 +1,5 @@
 require("config.lazy")
+require("config.autocmds")
 vim.cmd.colorscheme("catppuccin")
 vim.opt.number = true
 vim.opt.relativenumber = false
@@ -14,16 +15,21 @@ vim.keymap.set("n", "<C-n>", function()
 
 vim.keymap.set({ "n", "v" }, "<C-Right>", "<Plug>WordMotion_w", { desc = "Move by code element" })
 vim.keymap.set({ "n", "v" }, "<C-Left>", "<Plug>WordMotion_b", { desc = "Move by code element" })
-vim.keymap.set("i", "<C-Right>", "<Esc>l<Plug>WordMotion_wi", { desc = "Move by code element (insert)" })
-vim.keymap.set("i", "<C-Left>", "<Esc><Plug>WordMotion_bi", { desc = "Move by code element (insert)" })
+vim.keymap.set("i", "<C-Right>", "<Cmd>call wordmotion#motion(1, 'n', '', 0, [])<CR>", { desc = "Move by code element (insert)" })
+vim.keymap.set("i", "<C-Left>", "<Cmd>call wordmotion#motion(1, 'n', 'b', 0, [])<CR>", { desc = "Move by code element (insert)" })
 vim.opt.fileformats = { "unix", "dos", "mac" }
 vim.opt.splitright = true
+vim.opt.clipboard = "unnamedplus"
+vim.keymap.set("i", "<S-Tab>", "<C-d>", { desc = "Unindent" })
+vim.keymap.set("v", "<Tab>", ">gv", { desc = "Indent selection" })
+vim.keymap.set("v", "<S-Tab>", "<gv", { desc = "Unindent selection" })
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 vim.o.statusline = table.concat({
   [[%<%f %h%w%m%r ]],
-  [[%{% v:lua.require('vim._core.util').term_exitcode() %}]],
+  [[%{%luaeval('require("config.statusline").git_branch()')%} ]],
+  [[%{% luaeval('(require(''vim._core.util'').term_exitcode and require(''vim._core.util'').term_exitcode()) or '''' ')%}]],
   [[%=]],
-  [[%{% luaeval('(package.loaded[''vim.ui''] and vim.api.nvim_get_current_win() == tonumber(vim.g.actual_curwin or -1) and vim.ui.progress_status()) or '''' ')%}]],
+  [[%{% luaeval('(package.loaded[''vim.ui''] and vim.ui.progress_status and vim.api.nvim_get_current_win() == tonumber(vim.g.actual_curwin or -1) and vim.ui.progress_status()) or '''' ')%}]],
   [[%{% &showcmdloc == 'statusline' ? '%-10.S ' : '' %}]],
   [[%{% exists('b:keymap_name') ? '<'..b:keymap_name..'> ' : '' %}]],
   [[%{% &busy > 0 ? '◐ ' : '' %}]],

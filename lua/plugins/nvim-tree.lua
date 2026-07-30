@@ -7,7 +7,16 @@ return {
   },
   opts = {
     view = { width = 50 },
-    renderer = { 
+    diagnostics = {
+      enable = true,
+      show_on_dirs = true,
+      show_on_open_dirs = true,
+      severity = {
+        min = vim.diagnostic.severity.ERROR,
+        max = vim.diagnostic.severity.ERROR,
+      },
+    },
+    renderer = {
         group_empty = true,
         icons = {
             show = {
@@ -25,6 +34,10 @@ return {
     },
 
     filters = { dotfiles = false },
+    on_attach = function(bufnr)
+      require("nvim-tree.api").map.on_attach.default(bufnr)
+      vim.keymap.del("n", ".", { buffer = bufnr }) -- disable ".." binding on tree view
+    end,
   },
   config = function(_, opts)
     require("nvim-tree").setup(opts)
