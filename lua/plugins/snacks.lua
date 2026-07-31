@@ -1,3 +1,5 @@
+-- mm snacks
+-- TODO: make this search for text in all files in the project
 return {
   "folke/snacks.nvim",
   priority = 1000,

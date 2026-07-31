@@ -1,3 +1,4 @@
+-- 2 fellas sitting on a tree 5 feet apart cuz they're not gay
 return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",

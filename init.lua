@@ -3,27 +3,36 @@ require("config.autocmds")
 vim.cmd.colorscheme("catppuccin")
 vim.opt.number = true
 vim.opt.relativenumber = false
+vim.opt.ignorecase = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4 
-vim.opt.expandtab = true 
+vim.opt.expandtab = true
+vim.opt.wrap = false
 vim.keymap.set("n", "<C-m>", "<cmd>popup PopUp<cr>", { desc = "Open context menu" })
 vim.keymap.set("n", "<C-n>", function()
   vim.diagnostic.open_float()
   end, { desc = "Open diagnostic menu" })
 
+-- Go to implementation
+local function goto_implementation()
+  Snacks.picker.lsp_implementations()
+end
+vim.keymap.set("n", "gri", goto_implementation, { desc = "Go to implementation" })
 
 vim.keymap.set({ "n", "v" }, "<C-Right>", "<Plug>WordMotion_w", { desc = "Move by code element" })
 vim.keymap.set({ "n", "v" }, "<C-Left>", "<Plug>WordMotion_b", { desc = "Move by code element" })
 vim.keymap.set("i", "<C-Right>", "<Cmd>call wordmotion#motion(1, 'n', '', 0, [])<CR>", { desc = "Move by code element (insert)" })
 vim.keymap.set("i", "<C-Left>", "<Cmd>call wordmotion#motion(1, 'n', 'b', 0, [])<CR>", { desc = "Move by code element (insert)" })
-vim.opt.fileformats = { "unix", "dos", "mac" }
+vim.opt.fileformats = { "unix", "dos", "mac" } -- support CRLF
 vim.opt.splitright = true
-vim.opt.clipboard = "unnamedplus"
+vim.opt.equalalways = false
+vim.opt.clipboard = "unnamedplus" -- support Zorin
 vim.keymap.set("i", "<S-Tab>", "<C-d>", { desc = "Unindent" })
 vim.keymap.set("v", "<Tab>", ">gv", { desc = "Indent selection" })
 vim.keymap.set("v", "<S-Tab>", "<gv", { desc = "Unindent selection" })
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+-- had to rewrite the statusline from scratch
 vim.o.statusline = table.concat({
   [[%<%f %h%w%m%r ]],
   [[%{%luaeval('require("config.statusline").git_branch()')%} ]],
@@ -41,3 +50,10 @@ vim.keymap.set("i", "<C-w><Left>", "<Esc><C-w>h", { desc = "Window left (insert)
 vim.keymap.set("i", "<C-w><Right>", "<Esc><C-w>l", { desc = "Window right (insert)" })
 vim.keymap.set("i", "<C-w><Up>", "<Esc><C-w>k", { desc = "Window up (insert)" })
 vim.keymap.set("i", "<C-w><Down>", "<Esc><C-w>j", { desc = "Window down (insert)" })
+
+-- TODO: these don't work atm
+vim.keymap.set("n", "<k4>", "<C-w><", { desc = "Shrink window width" })
+vim.keymap.set("n", "<k6>", "<C-w>>", { desc = "Expand window width" })
+
+-- make "vr" turn into "vertical resize"
+vim.cmd([[cnoreabbrev <expr> vr (getcmdtype() ==# ':' && getcmdline() ==# 'vr') ? 'vertical resize' : 'vr']])

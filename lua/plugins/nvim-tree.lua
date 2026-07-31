@@ -24,7 +24,7 @@ return {
             },
             glyphs = {
                 git = {
-                    unstaged = "U"
+                    unstaged = "U" -- U is better frf
                 }
             }
 
@@ -42,9 +42,37 @@ return {
   config = function(_, opts)
     require("nvim-tree").setup(opts)
 
-    -- auto-open on startup
+    -- pin the tree's width so opening/closing other splits (e.g. dapui) can't
+    -- shrink or grow it via 'equalalways'
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "NvimTree",
+      callback = function()
+        vim.opt_local.winfixwidth = true
+      end,
+    })
+
+    -- if the tree is open, close it when leaving nvim
+    vim.api.nvim_create_autocmd("VimLeavePre", {
+      callback = function()
+        if require("nvim-tree.view").is_visible() then
+          require("nvim-tree.api").tree.close()
+        end
+      end,
+    })
+
+    -- reopen the tree once a session has been restored
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "PersistenceLoadPost",
+      callback = function()
+        require("nvim-tree.api").tree.open()
+      end,
+    })
+
     vim.api.nvim_create_autocmd("VimEnter", {
       callback = function()
+        if vim.fn.argc() == 0 and vim.fn.filereadable(require("persistence").current()) == 1 then
+          return
+        end
         require("nvim-tree.api").tree.open()
       end,
     })
