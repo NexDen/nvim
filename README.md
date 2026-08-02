@@ -2,7 +2,6 @@ This is the neovim config I use on my day-to-day work.
 I'm running Fedora, so this might not work on other distros. (not a linux expert)
 (it surely wont work on windows tho lmao)
 
-
 ## Dependencies
 - git
 - any c compiler (clang, gcc, etc)
