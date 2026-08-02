@@ -1,3 +1,4 @@
+-- im over here making nvim look like rider bruh
 return {
   "kosayoda/nvim-lightbulb",
   event = "LspAttach",

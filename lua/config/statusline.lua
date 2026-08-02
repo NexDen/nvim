@@ -33,6 +33,7 @@ function M.git_branch()
   return " " .. git_branch_cache
 end
 
+-- show diagnostics in statusline
 function M.workspace_diagnostics()
   local diagnostics = vim.diagnostic.get(nil, { severity = vim.diagnostic.severity.ERROR })
 

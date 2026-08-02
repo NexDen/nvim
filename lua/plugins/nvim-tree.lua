@@ -4,6 +4,13 @@ return {
   lazy = false,
   keys = {
     { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "Toggle file explorer" },
+    {
+      "<leader>cd",
+      function()
+        require("nvim-tree.api").tree.change_root(vim.fn.expand("%:p:h"))
+      end,
+      desc = "Rebase current directory",
+    },
   },
   opts = {
     view = { width = 50 },
@@ -24,7 +31,7 @@ return {
             },
             glyphs = {
                 git = {
-                    unstaged = "U" -- U is better frf
+                    unstaged = "U" -- U is better frfr
                 }
             }
 

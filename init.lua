@@ -51,6 +51,13 @@ vim.keymap.set("i", "<C-w><Right>", "<Esc><C-w>l", { desc = "Window right (inser
 vim.keymap.set("i", "<C-w><Up>", "<Esc><C-w>k", { desc = "Window up (insert)" })
 vim.keymap.set("i", "<C-w><Down>", "<Esc><C-w>j", { desc = "Window down (insert)" })
 
+vim.keymap.set("n", "<A-Down>", ":m .+1<CR>==", { desc = "Move line down" })
+vim.keymap.set("n", "<A-Up>", ":m .-2<CR>==", { desc = "Move line up" })
+vim.keymap.set("i", "<A-Down>", "<Esc>:m .+1<CR>==gi", { desc = "Move line down" })
+vim.keymap.set("i", "<A-Up>", "<Esc>:m .-2<CR>==gi", { desc = "Move line up" })
+vim.keymap.set("v", "<A-Down>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+vim.keymap.set("v", "<A-Up>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
 -- TODO: these don't work atm
 vim.keymap.set("n", "<k4>", "<C-w><", { desc = "Shrink window width" })
 vim.keymap.set("n", "<k6>", "<C-w>>", { desc = "Expand window width" })
