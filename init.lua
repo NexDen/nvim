@@ -64,3 +64,5 @@ vim.keymap.set("n", "<k6>", "<C-w>>", { desc = "Expand window width" })
 
 -- make "vr" turn into "vertical resize"
 vim.cmd([[cnoreabbrev <expr> vr (getcmdtype() ==# ':' && getcmdline() ==# 'vr') ? 'vertical resize' : 'vr']])
+vim.cmd([[cnoreabbrev <expr> vst (getcmdtype() ==# ':' && getcmdline() ==# 'vst') ? 'vsplit \| terminal' : 'vst']])
+

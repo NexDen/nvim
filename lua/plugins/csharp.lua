@@ -145,17 +145,37 @@ return {
         end)
 
         if #dlls == 0 then
-          cb(vim.fn.input("Path to dll: ", cwd .. "/bin/Debug/", "file"))
+          local path = vim.fn.input("Path to dll: ", cwd .. "/bin/Debug/", "file")
+          if path ~= "" then
+            cb(path)
+          end
           return
+        end
+
+        -- last used dll floats to the top
+        if selected_dll and vim.tbl_contains(dlls, selected_dll) then
+          for i, dll in ipairs(dlls) do
+            if dll == selected_dll then
+              table.remove(dlls, i)
+              break
+            end
+          end
+          table.insert(dlls, 1, selected_dll)
         end
 
         vim.ui.select(dlls, {
           prompt = "Select dll to debug:",
           format_item = function(item)
-            return item:sub(#cwd + 2)
+            local label = item:sub(#cwd + 2)
+            if item == selected_dll then
+              label = label .. " \226\152\133"
+            end
+            return label
           end,
         }, function(choice)
-          cb(choice or dlls[1])
+          if choice then
+            cb(choice)
+          end
         end)
       end
         
@@ -172,7 +192,6 @@ return {
       end
         
       -- rebuild selected project before every launch
-      -- TODO: save all files before build start
       local function build_project(dll, cb)
         local dir = project_dir(dll)
         local csproj = dir and vim.fn.glob(dir .. "/*.csproj", false, true)[1]
@@ -180,6 +199,7 @@ return {
           cb(true)
           return
         end
+        vim.cmd(":wa") -- save all files before build start
         vim.notify("Building " .. vim.fn.fnamemodify(csproj, ":t:r") .. "...", vim.log.levels.INFO)
         vim.system({ "dotnet", "build", csproj }, { text = true }, function(result)
           vim.schedule(function()
