@@ -40,7 +40,10 @@ return {
 
     },
 
-    filters = { dotfiles = false },
+    filters = { 
+        dotfiles = false,
+        git_ignored = false
+    },
     on_attach = function(bufnr)
       require("nvim-tree.api").map.on_attach.default(bufnr)
       vim.keymap.del("n", ".", { buffer = bufnr }) -- disable ".." binding on tree view
